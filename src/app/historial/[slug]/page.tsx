@@ -37,10 +37,15 @@ export default async function HistoryPage({ params }: PageProps) {
             </Link>
 
             <header className="mb-10">
-                <p className="text-sm text-[var(--muted)] mb-2">{item.period} · Ya no está en línea</p>
+                <p className="text-sm text-[var(--muted)] mb-2">{item.period} · {item.demo ? 'Archivado, con demo en línea' : 'Ya no está en línea'}</p>
                 <h1 className="text-4xl md:text-5xl font-black text-[var(--text)] tracking-tight mb-3">{item.title}</h1>
                 <p className="text-xl text-[var(--accent)] mb-5">{item.subtitle}</p>
                 <p className="text-[var(--text)] leading-relaxed text-lg max-w-3xl">{item.summary}</p>
+                {item.demo && (
+                    <a href={item.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 mr-5 text-[var(--accent)] font-bold hover:underline">
+                        Abrir la demo <ExternalLink size={16} />
+                    </a>
+                )}
                 {item.successor && (
                     <a
                         href={item.successor.url}

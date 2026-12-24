@@ -10,7 +10,7 @@ export function HistorySection() {
                 Historial
             </h2>
             <p className="text-[var(--muted)] mb-8 max-w-2xl">
-                Proyectos que ya no están en línea. Aquí queda qué hacían, cómo los construí y qué los reemplazó.
+                Proyectos que ya no desarrollo. Aquí queda qué hacían, cómo los construí y qué los reemplazó.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {historyRegistry.map((item) => (

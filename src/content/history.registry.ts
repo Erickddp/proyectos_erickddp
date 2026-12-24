@@ -3,6 +3,8 @@ export interface HistoryEntry {
     title: string;
     subtitle: string;
     period: string;
+    /** Si la demo sigue en línea, aunque el código ya esté archivado */
+    demo?: string;
     summary: string;
     /** Qué lo reemplazó, si algo lo hizo */
     successor?: { title: string; url: string };
@@ -87,6 +89,54 @@ export const historyRegistry: HistoryEntry[] = [
             { label: 'Arquitectura', url: `${DOCS}/evoapp.md` },
             { label: 'Flujos de datos', url: `${DOCS}/evoapp-flujos-de-datos.md` },
         ],
+    },
+    {
+        slug: 'cfdi-sql-lab',
+        title: 'CFDI SQL LAB',
+        subtitle: 'Laboratorio para aprender SQL con facturas ficticias',
+        period: 'Febrero 2026',
+        demo: 'https://sql.erickddp.com',
+        summary:
+            'App web para practicar SQL con conceptos reales de CFDI 4.0 y datos cien por ciento ficticios: consultas, métricas y navegación por tablas.',
+        successor: { title: 'Timbra', url: 'https://factura.erickddp.com' },
+        stack: ['Next.js', 'FastAPI', 'SQLite / PostgreSQL', 'Vercel'],
+        sections: [
+            {
+                title: 'Qué hacía',
+                items: [
+                    'Ejecutaba consultas SQL en un entorno controlado.',
+                    'Mostraba un tablero con métricas agregadas.',
+                    'Permitía explorar comprobantes, emisores, receptores, conceptos y pagos.',
+                    'Ofrecía una API REST documentada.',
+                ],
+            },
+        ],
+        gallery: [{ image: '/images/sql.png', alt: 'CFDI SQL LAB' }],
+        docs: [{ label: 'Código y manual', url: 'https://github.com/Erickddp/cfdi-sql-lab' }],
+    },
+    {
+        slug: 'analizador-cfdi',
+        title: 'Analizador CFDI',
+        subtitle: 'Análisis masivo de XML en el escritorio',
+        period: 'Enero 2026',
+        demo: 'https://axml.erickddp.com',
+        summary:
+            'Aplicación de Windows que cargaba, clasificaba y analizaba CFDI 3.3 y 4.0 de forma masiva, sin conexión a internet.',
+        successor: { title: 'Timbra', url: 'https://factura.erickddp.com' },
+        stack: ['Python 3.11', 'PySide6', 'Excel', 'PDF'],
+        sections: [
+            {
+                title: 'Qué hacía',
+                items: [
+                    'Cargaba archivos o carpetas completas en segundo plano.',
+                    'Separaba ingresos y egresos, y detectaba XML duplicados o inválidos.',
+                    'Mostraba indicadores y gráficas por mes, cliente y proveedor.',
+                    'Exportaba a Excel y a un reporte en PDF.',
+                ],
+            },
+        ],
+        gallery: [{ image: '/images/xmlview.png', alt: 'Analizador CFDI' }],
+        docs: [{ label: 'Código y manual', url: 'https://github.com/Erickddp/analizador-cfdi-python' }],
     },
     {
         slug: 'descarga-xml',
