@@ -23,6 +23,6 @@ export default function robots(): Robots {
             allow: '/',
             disallow: '/private/',
         },
-        sitemap: 'https://apps.erickddp.com/sitemap.xml',
+        sitemap: 'https://proyectos.erickddp.com/sitemap.xml',
     };
 }

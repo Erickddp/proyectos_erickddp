@@ -6,9 +6,7 @@ import { ArrowLeft, ExternalLink, Download, FileText, CheckCircle, Zap, Target }
 import { libraryRegistry } from '@/content/library.registry';
 
 interface PageProps {
-    params: {
-        slug: string;
-    };
+    params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -17,8 +15,9 @@ export function generateStaticParams() {
     }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-    const item = libraryRegistry.find((i) => i.slug === params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const item = libraryRegistry.find((i) => i.slug === slug);
     if (!item) return { title: 'Not Found' };
 
     return {
@@ -27,8 +26,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
     };
 }
 
-export default function LibraryItemPage({ params }: PageProps) {
-    const item = libraryRegistry.find((i) => i.slug === params.slug);
+export default async function LibraryItemPage({ params }: PageProps) {
+    const { slug } = await params;
+    const item = libraryRegistry.find((i) => i.slug === slug);
 
     if (!item) {
         notFound();

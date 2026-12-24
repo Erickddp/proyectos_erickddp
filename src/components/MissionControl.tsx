@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Filter, MessageCircle, X } from 'lucide-react';
 import { appsRegistry, AppEntry, AppStatus } from '@/content/apps.registry';
 import { AppCard } from '@/components/AppCard';
+import { HistorySection } from '@/components/HistorySection';
 import { cn } from '@/lib/utils';
 
 export function MissionControl() {
@@ -77,7 +78,7 @@ export function MissionControl() {
                             Proyectos
                         </h1>
                         <p className="text-xl md:text-2xl text-[var(--muted)] font-light mb-8 max-w-2xl mx-auto">
-                            Herramientas reales creadas para automatizar y escalar procesos contables.
+                            Herramientas contables y otras apps que construyo, y el historial de las que ya cumplieron.
                         </p>
                     </motion.div>
 
@@ -199,6 +200,8 @@ export function MissionControl() {
                         )}
                     </AnimatePresence>
                 </motion.div>
+
+                <HistorySection />
             </div>
 
             {/* FOOTER CTA */}
